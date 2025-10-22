@@ -10,14 +10,63 @@
   "help": "",
   "url": "",
   "logo": "",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "id": "437dbf0e-84ff-417a-965d-ed2bb9650972",
+      "name": "Base Application",
+      "publisher": "Microsoft",
+      "version": "26.2.34746.39961"
+    },
+    {
+      "id": "63ca2fa4-4f03-4f2b-a480-172fef340d3f",
+      "name": "System Application",
+      "publisher": "Microsoft",
+      "version": "26.2.34746.38551"
+    },
+    {
+      "id": "f3552374-a1f2-4356-848e-196002525837",
+      "name": "Business Foundation",
+      "publisher": "Microsoft",
+      "version": "26.2.34746.37292"
+    },
+    {
+      "id": "2a0547fa-f60f-401d-b1fe-c7c4be8fb230",
+      "name": "LS Central System App",
+      "publisher": "LS Retail",
+      "version": "26.1.5.2538"
+    },
+    {
+      "id": "7ab48bc3-fe96-485d-a813-43f798dd4bc1",
+      "name": "FNS - Aloha Integration",
+      "publisher": "Optimus Business Transformation",
+      "version": "1.0.0.8"
+    },
+    {
+      "id": "5ecfc871-5d82-43f1-9c54-59685e82318d",
+      "name": "LS Central",
+      "publisher": "LS Retail",
+      "version": "26.1.22.2588"
+    },
+    {
+      "id": "05cfc403-ad5c-455d-b463-f00a5b9b75af",
+      "name": "CDCN-Integrations",
+      "publisher": "Optimus Business Transformation",
+      "version": "1.0.1.7"
+    },
+    {
+      "id": "6ad71c7b-7fc9-4f84-8cb9-a4db87791314",
+      "name": "OPT - Nicaragua POS",
+      "publisher": "Optimus Business Transformation",
+      "version": "3.0.0.2"
+    }
+  ],
   "screenshots": [],
   "platform": "1.0.0.0",
   "application": "26.0.0.0",
   "idRanges": [
     {
-      "from": 50100,
-      "to": 50149
+      "from": 50200,
+      "to": 50249
     }
   ],
   "resourceExposurePolicy": {
