@@ -1,8 +1,8 @@
 {
   "id": "c589f7c9-edd0-4656-b74d-9fe4d1aa2f7c",
-  "name": "cdc",
-  "publisher": "Default Publisher",
-  "version": "1.0.0.0",
+  "name": "FSN Reportes Gerencia",
+  "publisher": "DevCDC",
+  "version": "1.0.0.3",
   "brief": "",
   "description": "",
   "privacyStatement": "",
@@ -65,8 +65,8 @@
   "application": "26.0.0.0",
   "idRanges": [
     {
-      "from": 50200,
-      "to": 50249
+      "from": 70200,
+      "to": 70599
     }
   ],
   "resourceExposurePolicy": {

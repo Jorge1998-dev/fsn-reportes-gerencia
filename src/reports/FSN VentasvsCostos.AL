@@ -1,10 +1,10 @@
-report 50211 "FSN Ventas vs Costos"
+report 70201 "FSN Ventas vs Costos"
 {
     ApplicationArea = All;
     Caption = 'FSN Ventas vs Costos';
     UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
-    RDLCLayout = './src/layouts/FSNVentasCostos.rdlc';
+    RDLCLayout = './src/rdlc/FSNVentasCostos.rdlc';
     AdditionalSearchTerms = 'ventas,costos,FSN';
 
     dataset
