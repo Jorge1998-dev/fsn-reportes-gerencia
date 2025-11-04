@@ -1,14 +1,15 @@
-report 50212 "FSN Inventario"
+report 70200 "FSN Waste"
 {
     ApplicationArea = All;
-    Caption = 'FSN Inventario';
+    Caption = 'FSN Waste';
     UsageCategory = ReportsAndAnalysis;
+    AdditionalSearchTerms = 'FSN, waste, FSN waste';
     dataset
     {
         dataitem(ValueEntry; "Value Entry")
         {
             RequestFilterFields = "Posting Date";
-            DataItemTableView = SORTING("Posting Date", "Item No.") WHERE("Item Ledger Entry Type" = CONST(Sale));
+            DataItemTableView = SORTING("Posting Date", "Item No.") WHERE("Document No." = filter('<> VTA*'));
             column(IdRestaurante; NumeroSucursal)
             {
             }
@@ -18,21 +19,12 @@ report 50212 "FSN Inventario"
             column(Fecha; "Posting Date")
             {
             }
-            // column(ItemLedgerEntryType; "Item Ledger Entry Type")
-            // {
-            // }
-            // column(DocumentNo; "Document No.")
-            // {
-            // }
             column(CodArticulo; "Item No.")
             {
             }
             column(Articulo; Description)
             {
             }
-            // column(ItemLedgerEntryNo; "Item Ledger Entry No.")
-            // {
-            // }
             dataitem(Item_Ledger_Entry; "Item Ledger Entry")
             {
                 DataItemLink = "Entry No." = field("Item Ledger Entry No."), "Item No." = field("Item No.");
@@ -40,35 +32,37 @@ report 50212 "FSN Inventario"
                 {
                 }
             }
-            column(Total_producido; "Item Ledger Entry Quantity")
+            column(Cantidad; "Item Ledger Entry Quantity")
             {
             }
-
-            column(CostAmount;CostAmount)
+            column(CostoTotal; "cost Amount (Actual)")
             {
-                Caption = 'Costo Promedio';
-                DecimalPlaces = 0 : 2;
             }
 
             column(User_ID; "User ID")
             {
             }
 
+            trigger OnPreDataItem()
+            begin
+                ValueEntries.SetFilter("Item Ledger Entry Type", '<>%1', ValueEntries."Item Ledger Entry Type"::Sale);
+            end;
+
             trigger OnAfterGetRecord()
             begin
-                ValueEntries.Reset();
-                ValueEntries.SetRange("Item Ledger Entry Type", ValueEntries."Item Ledger Entry Type"::Sale);
-                ValueEntries.SetRange("Posting Date", "Posting Date");
-                ValueEntries.SetRange("Item No.", "Item No.");
+                // ValueEntries.Reset();
+                // ValueEntries.SetRange("Item Ledger Entry Type", ValueEntries."Item Ledger Entry Type"::Sale);
+                // ValueEntries.SetRange("Posting Date", "Posting Date");
+                // ValueEntries.SetRange("Item No.", "Item No.");
 
-                If ValueEntries.FindSet() then begin
-                    ValueEntries.CalcSums("Item Ledger Entry Quantity", "Cost Posted to G/L");
-                    if ValueEntries."Cost Posted to G/L" <> 0 then begin
-                        CostAmount := ValueEntries."Cost Posted to G/L" / ValueEntries."Item Ledger Entry Quantity";
-                    end else begin
-                        CostAmount := 0;
-                    end;
-                end;
+                // If ValueEntries.FindSet() then begin
+                //     ValueEntries.CalcSums("Item Ledger Entry Quantity", "Cost Posted to G/L");
+                //     if ValueEntries."Cost Posted to G/L" <> 0 then begin
+                //         CostAmount := ValueEntries."Cost Posted to G/L" / ValueEntries."Item Ledger Entry Quantity";
+                //     end else begin
+                //         CostAmount := 0;
+                //     end;
+                // end;
 
 
                 if "Location Code" = 'BR1200' then
@@ -83,13 +77,6 @@ report 50212 "FSN Inventario"
                             if "Location Code" = 'BR1500' then
                                 NumeroSucursal := 4
             end;
-
-
-
-            // trigger OnAfterGetRecord()
-            // begin
-
-            // end;
         }
     }
     requestpage
@@ -114,5 +101,5 @@ report 50212 "FSN Inventario"
     var
         NumeroSucursal: Integer;
         ValueEntries: Record "Value Entry";
-        CostAmount: Decimal;
+    // CostAmount: Decimal;
 }

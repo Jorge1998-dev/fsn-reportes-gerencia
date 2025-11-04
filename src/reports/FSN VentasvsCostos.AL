@@ -1,10 +1,10 @@
-report 50211 "FSN Ventas vs Costos"
+report 70201 "FSN Ventas vs Costos"
 {
     ApplicationArea = All;
     Caption = 'FSN Ventas vs Costos';
     UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
-    RDLCLayout = './src/layouts/FSNVentasCostos.rdlc';
+    RDLCLayout = './src/rdlc/FSNVentasCostos.rdlc';
     AdditionalSearchTerms = 'ventas,costos,FSN';
 
     dataset
@@ -19,7 +19,7 @@ report 50211 "FSN Ventas vs Costos"
             dataitem("FNS Trans Line"; "FNS Trans Line")
             {
                 PrintOnlyIfDetail = true;
-                DataItemLink = "Counter Full" = field("Counter Full");
+                DataItemLink = "Counter Full" = field("Counter Full"), "Receipt No." = field("Receipt No.");
                 DataItemTableView = sorting("Line No.");
 
                 column(Promo_Id; "Promo Id")

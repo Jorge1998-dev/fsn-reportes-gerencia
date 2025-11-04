@@ -3,11 +3,11 @@
     "configurations": [
         {
             "tenant": "e65ebaff-9e96-45cf-9b64-0a086ba660fe",
-            "name": "CDC DEV",
+            "name": "CDC Test",
             "request": "launch",
             "type": "al",
             "environmentType": "Sandbox",
-            "environmentName": "cdc_dev",
+            "environmentName": "cdc_test",
             "startupObjectId": 22,
             "startupObjectType": "Page",
             "breakOnError": "All",
