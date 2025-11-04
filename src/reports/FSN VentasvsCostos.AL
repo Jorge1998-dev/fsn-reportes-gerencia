@@ -19,7 +19,7 @@ report 70201 "FSN Ventas vs Costos"
             dataitem("FNS Trans Line"; "FNS Trans Line")
             {
                 PrintOnlyIfDetail = true;
-                DataItemLink = "Counter Full" = field("Counter Full");
+                DataItemLink = "Counter Full" = field("Counter Full"), "Receipt No." = field("Receipt No.");
                 DataItemTableView = sorting("Line No.");
 
                 column(Promo_Id; "Promo Id")
